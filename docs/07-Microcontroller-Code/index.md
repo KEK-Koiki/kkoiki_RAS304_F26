@@ -2,6 +2,16 @@
 
 The Rev D encoder board measures how far two motor shafts turn and in which direction. J2 connects encoder 1 and J3 connects encoder 2. The board supplies 5 V to the sensors. A separate motor driver powers the windings and turns the motors during testing.
 
+[Download the verification firmware source (ZIP)](Encoder-Verification-Source.zip){.download}
+
+![Assembled encoder board with the Curiosity Nano, barrel supply and encoder harness connected](assembled-encoder-board.webp)
+
+*Rev D carrier on the bench with the encoder harness connected and the green power LED lit.*
+
+![Underside of the Rev D carrier showing capacitors C8, C9 and C10](encoder-board-underside.webp)
+
+*C8, C9 and C10 are mounted on the back of the board to decouple the logic and Nano supply connections.*
+
 ## How the PIC reads each encoder
 
 Each encoder sends two signals, A and B. RC filters reduce noise, the MCP6004 buffers the signals, and the SN74HC14 produces clean digital edges for the PIC18F57Q43.
