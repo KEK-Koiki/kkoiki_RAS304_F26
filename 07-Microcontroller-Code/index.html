@@ -686,10 +686,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bench-results" class="md-nav__link">
+  <a href="#bench-results-from-the-original-verification-build" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bench results
+        Bench results from the original verification build
       
     </span>
   </a>
@@ -697,10 +697,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#button-leds-and-programming" class="md-nav__link">
+  <a href="#latest-firmware-update" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Button, LEDs and programming
+        Latest firmware update
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#original-button-and-programming-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Original button and programming checks
       
     </span>
   </a>
@@ -780,10 +791,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bench-results" class="md-nav__link">
+  <a href="#bench-results-from-the-original-verification-build" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bench results
+        Bench results from the original verification build
       
     </span>
   </a>
@@ -791,10 +802,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#button-leds-and-programming" class="md-nav__link">
+  <a href="#latest-firmware-update" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Button, LEDs and programming
+        Latest firmware update
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#original-button-and-programming-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Original button and programming checks
       
     </span>
   </a>
@@ -828,7 +850,8 @@
 
 <h1 id="microcontroller-code">Microcontroller Code<a class="headerlink" href="#microcontroller-code" title="Permanent link">¶</a></h1>
 <p>The Rev D encoder board measures how far two motor shafts turn and in which direction. J2 connects encoder 1 and J3 connects encoder 2. The board supplies 5 V to the sensors. A separate motor driver powers the windings and turns the motors during testing.</p>
-<p><a class="download" href="Encoder-Verification-Source.zip">Download the verification firmware source (ZIP)</a></p>
+<p><a class="download" href="Team103_Encoder_RevD_MPLABX_Angle_UART.zip">Download the latest MPLAB X project and production HEX (ZIP)</a></p>
+<p><a href="Encoder-Verification-Source.zip">Download the original bench verification project (ZIP)</a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assembled-encoder-board.webp" data-desc-position="bottom"><img alt="Assembled encoder board with the Curiosity Nano, barrel supply and encoder harness connected" src="assembled-encoder-board.webp"></a></p>
 <p><em>Rev D carrier on the bench with the encoder harness connected and the green power LED lit.</em></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="encoder-board-underside.webp" data-desc-position="bottom"><img alt="Underside of the Rev D carrier showing capacitors C8, C9 and C10" src="encoder-board-underside.webp"></a></p>
@@ -857,7 +880,7 @@
 </tbody>
 </table>
 <p>The firmware reads all four pins together and keeps a separate signed 32-bit count for each shaft. It compares each A/B pair with its previous state. With the bits written in B:A order, the sequence <code>00 → 01 → 11 → 10 → 00</code> adds four counts. Reversing that sequence subtracts four. A repeated state or a simultaneous change on both bits adds zero.</p>
-<h2 id="bench-results">Bench results<a class="headerlink" href="#bench-results" title="Permanent link">¶</a></h2>
+<h2 id="bench-results-from-the-original-verification-build">Bench results from the original verification build<a class="headerlink" href="#bench-results-from-the-original-verification-build" title="Permanent link">¶</a></h2>
 <p>Both counts were observed in MPLAB X Watches through the Nano’s USB debugger. For each encoder, the PIC ran while the motor driver turned the shaft. After the motor stopped, the debugger was paused to read the count. The test was then repeated in the opposite direction.</p>
 <table>
 <thead>
@@ -887,7 +910,12 @@
 </tbody>
 </table>
 <p>Both counters increased on the first run and decreased on reversal. Encoder 2 finished above zero because the reverse run subtracted fewer counts than the first run added. Counts per revolution and maximum reliable shaft speed remain unmeasured.</p>
-<h2 id="button-leds-and-programming">Button, LEDs and programming<a class="headerlink" href="#button-leds-and-programming" title="Permanent link">¶</a></h2>
+<h2 id="latest-firmware-update">Latest firmware update<a class="headerlink" href="#latest-firmware-update" title="Permanent link">¶</a></h2>
+<p>The current project adds shaft angle readouts to MPLAB X and lights yellow D2 when either encoder registers motion. D2 stays lit for about 150 ms after the last valid step. Holding SW1 still lights it for the button check.</p>
+<p>The angle watches display tenths of a degree relative to the startup position. They show −1 until the measured counts per output-shaft revolution are entered for each encoder.</p>
+<p>The PIC transmits both positions every 10 ms at 115200 baud, 8N1, through RC6 and the JP1 shunt to J6 pin 1. The six-byte frame is <code>AA pos1_low pos1_high pos2_low pos2_high 55</code>. Each transmitted position is clamped to 0–4095. The signed counts remain available in MPLAB X. Reception on the teammate's board has yet to be verified.</p>
+<p>The extracted project was rebuilt with MPLAB X v6.35 and XC8 v3.10. Its production HEX matched the copy in the ZIP byte for byte.</p>
+<h2 id="original-button-and-programming-checks">Original button and programming checks<a class="headerlink" href="#original-button-and-programming-checks" title="Permanent link">¶</a></h2>
 <p>The green D1 indicates power on the 5 V rail. Pressing SW1 pulls RA4 low. The PIC drives RA3 high to light yellow D2 while the button is held and continues sampling both encoders. The checkoff firmware leaves the team UART on J6 idle.</p>
 <p>The production image was built with MPLAB X v6.35, XC8 v3.10 and PIC18F-Q_DFP v1.30.487. All 382 addressed bytes matched the PIC readback.</p>
 <p><a href="../04-Schematic/Team103_Encoder_RevD_Schematic.pdf">Rev D schematic (PDF)</a> · <a href="../06-PCB-Design/Team103_Encoder_RevD_PCB_Front_Back.pdf">Rev D PCB front and back (PDF)</a></p>
