@@ -29,7 +29,9 @@ nav:
   - Power Budget: 05-Power-Budget/Power-Budget.md
   - PCB Design: 06-PCB-Design/PCB-Design.md
   - Microcontroller Code: 07-Microcontroller-Code/index.md
-  - Review & Resources: Appendix/index.md
+  - Hardware V2.0: 08-Hardware-V2/index.md
+  - Resources: 09-Resources/index.md
+  - Design Review: Appendix/index.md
 markdown_extensions:
   - attr_list
   - md_in_html

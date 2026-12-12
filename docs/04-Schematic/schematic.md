@@ -45,3 +45,5 @@ J6 is a keyed **2×4 IDC ribbon connector**. The user confirmed this mapping: **
 ## Verification and PCB files
 
 ERC and DRC evidence, editable project, Gerbers, layout views and fabrication status are on the new [PCB Design page](../06-PCB-Design/PCB-Design.md). Revision D is an engineering review design. Electrical bench tests and component fit checks remain pending. KiCad checks do not prove a working physical board. No order has been placed.
+
+[Editable Rev D KiCad project (ZIP)](../06-PCB-Design/Team103_Encoder_RevD_Review_Package.zip)

@@ -41,3 +41,23 @@ The CAD stackup records 1.6 mm FR4 and 0.5 oz copper per side. The course mill-s
 Before approval: fit the actual class jack, fuse clips, TO-220 regulator, Nano sockets and connectors to the print; review regulator temperature; confirm the analog rubric exception and stackup; verify 5 V logic compatibility; and review the remaining DFM findings. Parts and delivered fabrication costs require a current quote and class-stock inventory. The course budget is $60 per team member with the stated class-supplied exclusions. No budget pass is claimed from the obsolete optical-sensor BOM.
 
 Revision D is an engineering review design. Electrical bench tests and component fit checks remain pending. KiCad checks do not prove a working physical board. No order has been placed. Ordering requires the student's explicit approval after review; this website does not authorize purchasing.
+
+## Bare manufactured board
+
+![Component side of the bare manufactured Rev D PCB](revd-bare-front.webp)
+
+*Front of the fabricated carrier before component installation.*
+
+![Back of the bare manufactured Rev D PCB](revd-bare-back.webp)
+
+*Back of the fabricated carrier before soldering.*
+
+## Assembled verification board
+
+![Populated Rev D board on the bench with the Nano and encoder harness connected](../07-Microcontroller-Code/assembled-encoder-board.webp)
+
+*Component side during powered verification.*
+
+![Solder side of the populated Rev D board](../07-Microcontroller-Code/encoder-board-underside.webp)
+
+*Solder side showing the three underside decoupling capacitors.*
