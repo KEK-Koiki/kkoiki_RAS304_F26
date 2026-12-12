@@ -356,13 +356,51 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../08-Hardware-V2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware V2.0
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../09-Resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../Appendix/" class="md-tabs__link">
         
   
   
     
   
-  Review &amp; Resources
+  Design Review
 
       </a>
     </li>
@@ -605,6 +643,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final major components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-pic-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final PIC configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -755,6 +815,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../08-Hardware-V2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware V2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-Resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../Appendix/" class="md-nav__link">
         
   
@@ -762,7 +876,7 @@
   <span class="md-ellipsis">
     
   
-    Review &amp; Resources
+    Design Review
   
 
     
@@ -867,6 +981,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final major components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-pic-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final PIC configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -898,7 +1034,7 @@
 <div class="component-card">
 <div class="number">OFF-BOARD · 2 MOTORS</div>
 <h3 id="e-s-motor-25sg-370ca-78-en">E-S Motor 25SG-370CA-78-EN<a class="headerlink" href="#e-s-motor-25sg-370ca-78-en" title="Permanent link">¶</a></h3>
-<p>12 V gear motor, 108 rpm, integrated two-channel magnetic encoder. The encoder receives 5 V from this board. Red/black motor wires go to the motor driver.</p>
+<p>12 V gear motor, 108 rpm, integrated two-channel magnetic encoder. The encoder receives 5 V from this board. On the tested harness, the red and white winding leads go to the motor driver. Verify wiring by function before connecting a replacement.</p>
 <p><a href="https://www.robotshop.com/products/e-s-motor-25dx54l-12v-gear-motor-with-magnetic-encoder-108-rpm">Teacher's exact motor listing</a> · <a href="https://cdn.robotshop.com/rbm/a00a7635-653b-4220-aac9-b0c23c5c5e2c/7/7ef8b36b-a206-40b0-a32b-885875d30965/ba82ad34_25SG-370CA-encoder.pdf">Encoder wiring document</a></p>
 </div>
 <div class="component-card">
@@ -929,7 +1065,7 @@
 <thead>
 <tr>
 <th>Function</th>
-<th>Planned PIC pins</th>
+<th>PIC pins</th>
 <th>Requirement</th>
 </tr>
 </thead>
@@ -952,7 +1088,7 @@
 <tr>
 <td>Debug LED / button</td>
 <td>RA3 / RA4</td>
-<td>Firmware direction and debounce</td>
+<td>RA3 active-high output and RA4 active-low input</td>
 </tr>
 <tr>
 <td>Auxiliary header</td>
@@ -961,7 +1097,40 @@
 </tr>
 </tbody>
 </table>
-<p>Firmware and counts-per-revolution calibration remain pending. The supplier attachment and listing give conflicting pulse counts. See the <a href="../../04-Schematic/schematic/">schematic</a>, <a href="../../06-PCB-Design/PCB-Design/">PCB page</a> and <a href="../../03-BOM/BOM/">current BOM</a>.</p>
+<p>The firmware counts both encoders. Counts-per-revolution calibration remains pending. The supplier attachment and listing give conflicting pulse counts. See the <a href="../../04-Schematic/schematic/">schematic</a>, <a href="../../06-PCB-Design/PCB-Design/">PCB page</a> and <a href="../../03-BOM/BOM/">current BOM</a>.</p>
+<h2 id="final-major-components">Final major components<a class="headerlink" href="#final-major-components" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role and selection rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two 25SG-370CA-78-EN gearmotors</td>
+<td>Integrated quadrature encoders provide direction and relative motion with fewer mechanical parts than external interrupters.</td>
+</tr>
+<tr>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>Reads both A/B pairs, provides USB debugging and sends position counts to the team controller.</td>
+</tr>
+<tr>
+<td>MCP6004-I/P</td>
+<td>Four unity-gain buffers isolate the RC filters from the following logic stage.</td>
+</tr>
+<tr>
+<td>SN74HC14N</td>
+<td>Schmitt thresholds turn slow or noisy transitions into clean logic edges for the PIC.</td>
+</tr>
+<tr>
+<td>HTC LM7805</td>
+<td>Provides a regulated local 5 V rail for the Nano and both encoder sensors.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-pic-configuration">Final PIC configuration<a class="headerlink" href="#final-pic-configuration" title="Permanent link">¶</a></h2>
+<p>The delivered MPLAB X project configures the PIC registers directly in main.c. The project contains no MCC-generated configuration. The oscillator is HFINTOSC at 64 MHz, the watchdog is off, and low-voltage programming is enabled. RB0–RB3 are digital inputs, sampled together for quadrature decoding. RA3 drives D2 and RA4 reads SW1. UART1 TX is assigned to RC6 using PPS at 115200 baud, 8N1. Timer0 uses Fosc/4, a 1:128 prescaler, and a 1:5 postscaler with TMR0H = 249 for a nominal 10 ms service interval. The latest source and project settings are in <a href="../../07-Microcontroller-Code/">Microcontroller Code</a>.</p>
 
 
 

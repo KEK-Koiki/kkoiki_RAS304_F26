@@ -356,13 +356,51 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../08-Hardware-V2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware V2.0
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../09-Resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../Appendix/" class="md-tabs__link">
         
   
   
     
   
-  Review &amp; Resources
+  Design Review
 
       </a>
     </li>
@@ -652,6 +690,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../08-Hardware-V2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware V2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-Resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../Appendix/" class="md-nav__link">
         
   
@@ -659,7 +751,7 @@
   <span class="md-ellipsis">
     
   
-    Review &amp; Resources
+    Design Review
   
 
     
@@ -719,13 +811,14 @@
 <p>Revision D monitors the two teacher-supplied motors through their integrated Hall encoders. Each motor contributes A/B quadrature signals.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../encoder-revd.svg" data-desc-position="bottom"><img alt="Revision D signal and power paths" src="../encoder-revd.svg"></a></p>
 <ol>
-<li>The motor driver supplies the red/black 12 V winding leads independently.</li>
-<li>This board supplies +5 V and common ground to the blue/green encoder leads through J2/J3.</li>
-<li>Four yellow/white A/B signals pass through pull-ups, 1 kΩ / 1 nF RC filters, MCP6004 buffers and HC14 Schmitt inverters.</li>
-<li>RB0–RB3 receive the conditioned signals. Firmware counts transitions and determines direction.</li>
-<li>RC6/RC7 connect to the team UART through J6: pin 1 TX, pin 2 RX, pin 8 common ground.</li>
+<li>The motor driver powers the winding pair separately, keeping motor current off the sensor carrier. On the tested harness, red and white spun the motor.</li>
+<li>This board supplies +5 V and common ground to both encoder sensors through J2/J3, so both sensors use the same regulated reference.</li>
+<li>Four A/B signals pass through pull-ups, 1 kΩ / 1 nF RC filters, MCP6004 buffers and HC14 Schmitt inverters to reject noise and give the PIC clean digital edges.</li>
+<li>RB0–RB3 receive the conditioned signals. Firmware counts transitions and determines direction so the controller can track joint motion.</li>
+<li>RC6 sends both counts to the team controller through JP1 and J6 pin 1. J6 pin 8 supplies the common reference. RC7 is wired to J6 pin 2 for RX.</li>
 </ol>
 <p>A 9 V barrel input, fuse and HTC LM7805 produce the local 5 V rail. The Nano uses VTG with VOFF grounded for external-powered USB operation. See the <a href="../../04-Schematic/schematic/">schematic</a> for pin-level details and <a href="../../06-PCB-Design/PCB-Design/">PCB Design</a> for fabrication files.</p>
+<p><a href="../RevD-Block-Diagram-Source.zip">Editable block diagram source (ZIP)</a></p>
 
 
 
